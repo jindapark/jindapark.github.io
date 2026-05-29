@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="LatentWorld represents driving scenes as a sparse set of grounded 3D latents (one editable latent per actor, many for background) and factorizes 4D generation into layout, feature, and motion diffusion, producing controllable, temporally coherent 4D semantic-occupancy scenes with state-of-the-art results on CarlaSC and Waymo.">
+  <meta property="og:title" content="LatentWorld: Grounded Latents for Entity-Centric 4D Scene Generation"/>
+  <meta property="og:description" content="An entity-centric generative framework that replaces dense voxel generation with sparse grounded 3D latents for controllable, temporally coherent 4D driving-scene generation. CVPR 2026."/>
+  <meta property="og:url" content="https://jindapark.github.io/projects/latentworld/"/>
+  <meta property="og:image" content="https://jindapark.github.io/projects/latentworld/static/images/teaser.png"/>
+  <meta property="og:image:width" content="1600"/>
+  <meta property="og:image:height" content="693"/>
+
+  <meta name="twitter:title" content="LatentWorld: Grounded Latents for Entity-Centric 4D Scene Generation">
+  <meta name="twitter:description" content="Entity-centric 4D driving-scene generation with sparse grounded 3D latents. CVPR 2026.">
+  <meta name="twitter:image" content="https://jindapark.github.io/projects/latentworld/static/images/teaser.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="LatentWorld, 4D Scene Generation, Occupancy, Diffusion, Autonomous Driving, Gaussians, Computer Vision">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>LatentWorld: Grounded Latents for Entity-Centric 4D Scene Generation</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>"/>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+
+  <style>
+    .res-table-wrap { overflow-x: auto; margin-bottom: 0.4rem; }
+    table.res-table { margin: 0 auto; border-collapse: collapse; font-size: 0.95rem; }
+    table.res-table th, table.res-table td { padding: 6px 16px; border-bottom: 1px solid #e8e8e8; text-align: center; white-space: nowrap; }
+    table.res-table thead th { border-bottom: 2px solid #9aa; }
+    table.res-table td.method, table.res-table th.method { text-align: left; }
+    table.res-table tr.ours { background: #eef3ff; }
+    table.res-table tr.ours td { font-weight: 700; }
+    .m-geo { color: #4f6fd0; } .m-sem { color: #3f8f5c; } .m-gs { color: #c2674a; }
+    .tablenote { font-size: 0.82rem; color: #666; margin-top: 0.2rem; }
+    .vidlabel { font-weight: 700; margin-bottom: 4px; }
+    .lw-arrow { color: #4a4a4a; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================ HERO / TITLE ============================ -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-2 publication-title">
+              <strong>🌍 LatentWorld: Grounded Latents for Entity-Centric 4D Scene Generation</strong>
+            </h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://jindapark.github.io/" target="_blank">Jinhyung Park</a><sup>1</sup>&nbsp;&nbsp;&nbsp;</span>
+              <span class="author-block"><a href="https://scholar.google.com/citations?user=7P_TO5sAAAAJ&hl=en" target="_blank">Navyata Sanghvi</a><sup>1</sup>&nbsp;&nbsp;&nbsp;</span>
+              <span class="author-block"><a href="https://ericaweng.github.io/" target="_blank">Erica Weng</a><sup>1</sup>&nbsp;&nbsp;&nbsp;</span>
+              <span class="author-block"><a href="https://ieeexplore.ieee.org/author/37089968383" target="_blank">Shawn Hunt</a><sup>3</sup>&nbsp;&nbsp;&nbsp;</span>
+              <span class="author-block"><a href="https://www.linkedin.com/in/shinya-tanaka-715068336" target="_blank">Shinya Tanaka</a><sup>3</sup>&nbsp;&nbsp;&nbsp;</span>
+              <span class="author-block"><a href="https://research-db.chubu.ac.jp/chbhp/KgApp/k03/resid/S001997?lang=en" target="_blank">Hironobu Fujiyoshi</a><sup>2</sup>&nbsp;&nbsp;&nbsp;</span>
+              <span class="author-block"><a href="https://kriskitani.github.io/" target="_blank">Kris Kitani</a><sup>1</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>Carnegie Mellon University</span>&nbsp;&nbsp;&nbsp;
+              <span class="author-block"><sup>2</sup>DENSO Corporation</span>&nbsp;&nbsp;&nbsp;
+              <span class="author-block"><sup>3</sup>DENSO International America, Inc.</span>
+              <br><b>CVPR 2026</b>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="static/pdfs/latentworld.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#BibTeX" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-quote-left"></i></span>
+                    <span>BibTeX</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ VIDEO ============================ -->
+  <section class="hero is-small is-light">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">🎬 Generated 4D Driving Scenes</h2>
+            <div class="content has-text-justified">
+              <p>
+                <b>LatentWorld</b> generates temporally coherent 4D semantic-occupancy driving scenes. Because every
+                foreground actor is a single <i>grounded latent</i> and ego motion is applied as an explicit rigid
+                transform over all latents, actors keep their identity through time, reducing the flickering, merging,
+                and splitting common to dense voxel generators.
+              </p>
+            </div>
+            <video controls muted loop autoplay playsinline style="width:100%; max-width:640px; height:auto;">
+              <source src="static/videos/ours.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ METHOD ============================ -->
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">🛠️ How LatentWorld Works</h2>
+            <div class="content has-text-justified">
+              <p>
+                We represent a scene as a sparse set of <b>grounded 3D latents</b>, each a point with a position
+                <i>(x, y, z)</i>, a semantic class, a BEV yaw, and a feature vector. <b>Exactly one latent is assigned to
+                each foreground actor</b> (vehicle, pedestrian, cyclist, and so on) to preserve identity and enable direct
+                control, while <b>background</b> regions (road, buildings, vegetation) are covered by <b>many latents</b>
+                for fine-grained structure. A VAE encodes semantic voxels into this latent set and decodes each latent into
+                a small set of <b>semantic 3D Gaussians</b> that are splatted back to an occupancy grid.
+              </p>
+            </div>
+            <figure class="image">
+              <img src="static/images/method.png" alt="LatentWorld method overview" style="border-radius:6px;">
+            </figure>
+            <p class="is-size-7 has-text-justified" style="margin-top:0.6rem;">
+              <b>Method overview.</b> <i>(Semantic Voxels to Grounded 3D Latents)</i> a VAE encodes voxels into an editable
+              latent point set and decodes to semantic Gaussians for voxel splatting. <i>(Controllable 3D Scene
+              Generation)</i> a layout diffusion transformer <i>G<sub>L</sub></i> generates positions, classes, and
+              orientations, then a feature diffusion transformer <i>G<sub>F</sub></i> predicts per-latent geometry.
+              <i>(4D Motion Generation)</i> a motion diffusion transformer <i>G<sub>M</sub></i> produces future ego and
+              actor trajectories; moving the latents and unrolling the decoder yields coherent 4D occupancy.
+            </p>
+            <div class="content has-text-justified" style="margin-top:1rem;">
+              <p>Generation is <b>factorized into three diffusion stages</b> over the latent set:</p>
+              <ol>
+                <li><b>Layout diffusion (<i>G<sub>L</sub></i>).</b> Generates the editable scaffold: latent positions,
+                  semantic classes (encoded as bits so discrete classes share one continuous diffusion schedule), and
+                  foreground orientations.</li>
+                <li><b>Feature diffusion (<i>G<sub>F</sub></i>).</b> Conditioned on the layout, generates a per-latent
+                  feature capturing fine local geometry, so the same layout can yield diverse fine-grained geometry.</li>
+                <li><b>Motion diffusion (<i>G<sub>M</sub></i>).</b> Generates future waypoints and headings for the ego
+                  vehicle and dynamic actors; ego motion is applied as a rigid transform to all latents, and unbounded
+                  rollouts are produced via an <i>outpainting</i> scheme.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTROL ============================ -->
+  <section class="hero is-small is-light">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">🎛️ Interpretable, Entity-Level Control</h2>
+            <div class="content has-text-justified">
+              <p>
+                Because the layout is an explicit, interpretable point set, a user can directly edit it (move, insert,
+                remove, or rotate individual actors) before committing to fine geometry. Re-running feature generation
+                then produces high-fidelity geometry that follows the edits, and the same layout can be decoded into
+                diverse realizations.
+              </p>
+            </div>
+            <figure class="image">
+              <img src="static/images/control.png" alt="Controllable scene editing" style="border-radius:6px;">
+            </figure>
+            <p class="is-size-7 has-text-justified" style="margin-top:0.6rem;">
+              <b>Controllable generation.</b> <i>Left:</i> a generated layout and its decoded semantic grid. <i>Right:</i>
+              we manually arrange the layout to compose a complex traffic scene and sample two sets of latent features. The
+              grounded latents give explicit control while feature generation captures high-fidelity geometric variation.
+            </p>
+            <figure class="image" style="margin-top:1.2rem;">
+              <img src="static/images/rotation.png" alt="Rotation control of a vehicle latent" style="border-radius:6px;">
+            </figure>
+            <p class="is-size-7 has-text-justified" style="margin-top:0.6rem;">
+              <b>Heading control.</b> Applying a foreground latent's yaw to its predicted Gaussians (offsets and
+              orientations) makes the user-specified heading directly reflected in the generated geometry, enabling
+              reliable orientation control for downstream motion.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FACTORIZED GENERATION ============================ -->
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">🎞️ Factorized Generation: Layout <span class="lw-arrow">&rarr;</span> Geometry <span class="lw-arrow">&rarr;</span> Motion</h2>
+            <div class="content has-text-justified">
+              <p>
+                Factorizing generation across the persistent latent set keeps coarse structure separate from fine geometry
+                and from motion, so each stage stays interpretable and the final 4D scene remains consistent.
+              </p>
+            </div>
+            <figure class="image">
+              <img src="static/images/gen_3d.png" alt="Factorized 4D generation" style="border-radius:6px;">
+            </figure>
+            <p class="is-size-7 has-text-justified" style="margin-top:0.6rem;">
+              <b>Row 1:</b> generated latent layouts with generated actor waypoints, capturing coarse structure and
+              multi-actor placement. <b>Row 2:</b> feature generation and decoding to semantic Gaussians (splatted to
+              voxels) produce diverse, realistic 3D scenes faithful to the layout. <b>Row 3:</b> applying the generated
+              motion to the same latents yields coherent 4D sequences with precise actor movement and stable background.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ COMPARISON ============================ -->
+  <section class="hero is-small is-light">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">⚖️ Comparison with DynamicCity</h2>
+            <div class="content has-text-justified">
+              <p>
+                Dense voxel generators encode ego motion only implicitly and bake actor motion into voxels, so they
+                struggle to separate ego and actor motion during turns, causing flicker, merging and splitting, and
+                unstable background. LatentWorld's grounded latents, with one latent per actor and an explicit ego
+                transform, preserve identity and inter-actor separation.
+              </p>
+            </div>
+            <div class="columns is-centered">
+              <div class="column is-half">
+                <p class="vidlabel">DynamicCity</p>
+                <video muted loop autoplay playsinline width="100%">
+                  <source src="static/videos/dynamiccity.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="column is-half">
+                <p class="vidlabel">LatentWorld (Ours)</p>
+                <video muted loop autoplay playsinline width="100%">
+                  <source src="static/videos/ours.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figure class="image" style="margin-top:1rem;">
+              <img src="static/images/dyn_comp.png" alt="Waymo qualitative comparison vs DynamicCity" style="border-radius:6px;">
+            </figure>
+            <p class="is-size-7 has-text-justified" style="margin-top:0.6rem;">
+              <b>Waymo qualitative comparison.</b> DynamicCity's generations exhibit foreground flicker and frequent
+              vehicle splitting, and ego turns yield background inconsistencies across frames. LatentWorld preserves
+              identity and inter-actor separation, giving stable trajectories and consistent background. <i>Zoom in for
+              details.</i>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ QUANTITATIVE RESULTS ============================ -->
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">📊 Quantitative Results</h2>
+            <div class="content has-text-justified">
+              <p>
+                We compare feature distributions of generated vs. real scenes using pretrained 3D autoencoders, reporting
+                <b>MMD</b> (lower is better) under three views: <span class="m-geo"><b>geometry</b></span>,
+                <span class="m-sem"><b>semantics</b></span>, and <span class="m-gs"><b>geometry+semantics</b></span>.
+                Values shown are the primary <b>Avg</b> metric.
+              </p>
+            </div>
+
+            <h2 class="title is-5" style="margin-bottom:0.6rem;">3D Scene Generation on CarlaSC</h2>
+            <div class="res-table-wrap">
+              <table class="res-table">
+                <thead>
+                  <tr>
+                    <th class="method">Method</th>
+                    <th class="m-geo">Geometry &darr;</th>
+                    <th class="m-sem">Semantics &darr;</th>
+                    <th class="m-gs">Geo+Sem &darr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="method">SemCity</td><td>10.47</td><td>15.90</td><td>10.04</td></tr>
+                  <tr><td class="method">PDD</td><td>12.36</td><td>13.17</td><td>13.27</td></tr>
+                  <tr><td class="method">DynamicCity</td><td>20.45</td><td>12.74</td><td>9.98</td></tr>
+                  <tr class="ours"><td class="method">LatentWorld (Ours)</td><td>6.44</td><td>11.30</td><td>6.69</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tablenote">Best overall across all three metrics, with the largest gains on foreground classes
+              (e.g., Vehicle, Pedestrian). Full per-class breakdown is in the paper.</p>
+
+            <h2 class="title is-5" style="margin:1.4rem 0 0.6rem;">4D Scene Generation on Waymo</h2>
+            <div class="res-table-wrap">
+              <table class="res-table">
+                <thead>
+                  <tr>
+                    <th class="method">Method</th>
+                    <th class="m-geo">Geometry &darr;</th>
+                    <th class="m-sem">Semantics &darr;</th>
+                    <th class="m-gs">Geo+Sem &darr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="method">DynamicCity</td><td>3.93</td><td>3.32</td><td>2.61</td></tr>
+                  <tr class="ours"><td class="method">LatentWorld (Ours)</td><td>1.62</td><td>1.50</td><td>0.96</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tablenote">Clear improvements over DynamicCity, especially on foreground categories that require
+              precise localization of small or fast-moving actors.</p>
+
+            <h2 class="title is-5" style="margin:1.4rem 0 0.6rem;">4D Occupancy Forecasting on Waymo</h2>
+            <div class="res-table-wrap">
+              <table class="res-table">
+                <thead>
+                  <tr><th class="method">Horizon</th><th>0 s</th><th>1 s</th><th>2 s</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="method">mIoU &uarr;</td><td>96.8</td><td>73.1</td><td>60.1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tablenote">Given 1 s of history, even at a 2 s horizon LatentWorld retains <b>60.1 mIoU</b>
+              (Vehicle 60.7 / Pedestrian 50.6 IoU). Vehicle motion prediction: <b>ADE 1.03 m</b>, <b>FDE 2.32 m</b>,
+              indicating accurate, temporally consistent rollouts rather than merely plausible generations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ANALYSIS & ABLATIONS ============================ -->
+  <section class="hero is-small is-light">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">🔬 Analysis &amp; Ablations</h2>
+
+            <h2 class="title is-4" style="margin-top:0.5rem;">Per-Actor Geometric Diversity</h2>
+            <div class="content has-text-justified">
+              <p>
+                The per-latent features capture subtle but important local geometry. Generated vehicle dimensions closely
+                match the ground-truth distribution across length, width, and height, spanning both small cars and large
+                trucks, so the model does not collapse to an average vehicle template.
+              </p>
+            </div>
+            <figure class="image">
+              <img src="static/images/vehicle_diversity.png" alt="Vehicle geometry diversity" style="border-radius:6px;">
+            </figure>
+            <p class="is-size-7 has-text-centered" style="margin-top:0.4rem;"><b>Vehicle sizes in Waymo: ground truth vs. our generations.</b></p>
+
+            <h2 class="title is-4" style="margin-top:1.6rem;">Pedestrians and Other Actors</h2>
+            <div class="content has-text-justified">
+              <p>
+                LatentWorld generates and tracks all dynamic foreground classes: vehicles, pedestrians, and cyclists.
+                Because each actor is assigned a single grounded latent, individual pedestrians stay temporally consistent
+                even in crowded scenes, avoiding the merging and splitting of dense voxel methods.
+              </p>
+            </div>
+            <figure class="image">
+              <img src="static/images/pedestrians.png" alt="Pedestrian generation" style="border-radius:6px;">
+            </figure>
+            <p class="is-size-7 has-text-centered" style="margin-top:0.4rem;"><b>A crowded street scene; individual pedestrians (blue) remain consistent across frames.</b></p>
+
+            <h2 class="title is-4" style="margin-top:1.6rem;">Unbounded Generation via Outpainting</h2>
+            <div class="content has-text-justified">
+              <p>
+                As the ego vehicle advances, the scene must extend beyond the initial window. We freeze existing latents
+                and denoise only <i>new</i> latents into the new forward region, clipping them to the forward half and
+                adding a quadratic "push" (guided by a weight <i>&lambda;</i>) so they fill the new area without disturbing
+                already-generated content.
+              </p>
+            </div>
+            <figure class="image">
+              <img src="static/images/outpaint.png" alt="Outpainting ablation" style="border-radius:6px;">
+            </figure>
+            <p class="is-size-7 has-text-justified" style="margin-top:0.4rem;">
+              <b>Push-weight ablation.</b> From left: initial generation; forward shift (new region empty); naive
+              outpainting (latents drift back, under-fill); clipping only; <i>&lambda;</i>=2.0 (over-pushed, boundary gap);
+              <i>&lambda;</i>=1.0 (even coverage, stable prior content).
+            </p>
+            <div class="res-table-wrap" style="margin-top:0.8rem;">
+              <table class="res-table">
+                <thead>
+                  <tr><th class="method">Push weight <i>&lambda;</i></th><th class="m-geo">Geo &darr;</th><th class="m-sem">Sem &darr;</th><th class="m-gs">Geo+Sem &darr;</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="method">0.0</td><td>3.98</td><td>3.56</td><td>2.31</td></tr>
+                  <tr><td class="method">0.5</td><td>1.81</td><td>1.81</td><td>1.07</td></tr>
+                  <tr class="ours"><td class="method">1.0</td><td>1.57</td><td>1.86</td><td>1.04</td></tr>
+                  <tr><td class="method">1.5</td><td>1.63</td><td>1.85</td><td>1.09</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 class="title is-4" style="margin-top:1.6rem;">What the Motion Model Needs</h2>
+            <div class="content has-text-justified">
+              <p>
+                Two signals are both necessary for coherent 4D motion: <b>explicit foreground orientation</b> (without it,
+                vehicles drift or rotate with incorrect headings) and <b>scene-wide context</b> (conditioning the motion
+                model only on foreground, without background structure, lets trajectories leave drivable surfaces).
+              </p>
+            </div>
+            <figure class="image">
+              <img src="static/images/motion_cond.png" alt="Motion conditioning ablation" style="border-radius:6px;">
+            </figure>
+            <p class="is-size-7 has-text-justified" style="margin-top:0.4rem;">
+              <b>Conditioning signals for motion (two rollouts per setting).</b> <i>Left:</i> no explicit orientation gives
+              incorrect headings. <i>Right:</i> conditioning only on foreground lets trajectories leave drivable regions.
+            </p>
+
+            <h2 class="title is-4" style="margin-top:1.6rem;">How Many Latents?</h2>
+            <div class="content has-text-justified">
+              <p>
+                More latents widen the bottleneck and improve reconstruction and geometric fidelity, but very high counts
+                place multiple latents in small neighborhoods and destabilize semantic class assignment. We select
+                <b>768 latents</b> based on the holistic geometry+semantics metric.
+              </p>
+            </div>
+            <div class="res-table-wrap">
+              <table class="res-table">
+                <thead>
+                  <tr><th class="method"># Latents</th><th>Recon mIoU &uarr;</th><th class="m-geo">Geo &darr;</th><th class="m-sem">Sem &darr;</th><th class="m-gs">Geo+Sem &darr;</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="method">256</td><td>85.45</td><td>13.32</td><td>10.95</td><td>7.33</td></tr>
+                  <tr><td class="method">512</td><td>92.90</td><td>9.90</td><td>11.11</td><td>6.97</td></tr>
+                  <tr class="ours"><td class="method">768</td><td>93.63</td><td>6.44</td><td>11.30</td><td>6.69</td></tr>
+                  <tr><td class="method">1024</td><td>94.71</td><td>6.38</td><td>12.36</td><td>7.30</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tablenote">CarlaSC. mIoU &uarr; is reconstruction quality; MMD &darr; is generation quality.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ BIBTEX ============================ -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@inproceedings{park2026latentworld,
+  title     = {Grounded Latents for Entity-Centric 4D Scene Generation},
+  author    = {Park, Jinhyung and Sanghvi, Navyata and Weng, Erica and Hunt, Shawn and Tanaka, Shinya and Fujiyoshi, Hironobu and Kitani, Kris},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>
+              which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

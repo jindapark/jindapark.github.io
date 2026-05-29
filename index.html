@@ -75,6 +75,44 @@
             style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
             <tbody>
 
+              <tr onmouseenter="lw_start()" onmouseleave="lw_stop()" onclick="lw_toggle()">
+                <td style="padding:20px;width:25%;text-align:center;">
+                  <div style="display:table;height:100%;">
+                    <div style="display:table-cell;vertical-align:middle;">
+                      <video id="lw_video" src='images/latentworld.mp4' poster='images/latentworld.png' width="160" muted loop playsinline preload="none"></video>
+                    </div>
+                  </div>
+                </td>
+                <td style="padding:5px;width:75%;vertical-align:middle">
+                  <a href="https://jindapark.github.io/projects/latentworld/">
+                    <span class="papertitle">LatentWorld: Grounded Latents for Entity-Centric 4D Scene Generation</span>
+                  </a>
+                  <br>
+                  <span class="lw-authors"><strong>Jinhyung Park</strong>,
+                  <a href="https://scholar.google.com/citations?user=7P_TO5sAAAAJ&hl=en">Navyata Sanghvi</a>,
+                  <a href="https://ericaweng.github.io/">Erica Weng</a>,
+                  <a href="https://ieeexplore.ieee.org/author/37089968383">Shawn Hunt</a>,
+                  <a href="https://www.linkedin.com/in/shinya-tanaka-715068336">Shinya Tanaka</a>,
+                  <a href="https://research-db.chubu.ac.jp/chbhp/KgApp/k03/resid/S001997?lang=en">Hironobu Fujiyoshi</a>,
+                  <a href="https://kriskitani.github.io/">Kris Kitani</a></span>
+                  <br>
+                  <em>CVPR</em>, 2026
+                  <br>
+                  <a href="projects/latentworld/static/pdfs/latentworld.pdf">paper</a> /
+                  <a href="https://jindapark.github.io/projects/latentworld/">project page</a> /
+                  <a href="data/Park2026LatentWorld.bib">bibtex</a>
+                  <p></p>
+                  <p>
+                    LatentWorld represents driving scenes as sparse, grounded 3D latents (one editable latent per actor, many for background) and factorizes 4D generation into layout, feature, and motion diffusion, yielding controllable, temporally coherent 4D occupancy with state-of-the-art results on CarlaSC and Waymo.
+                  </p>
+                </td>
+              </tr>
+              <script type="text/javascript">
+                function lw_start() { var v = document.getElementById('lw_video'); if (v) { v.muted = true; v.playbackRate = 1.5; v.play(); } }
+                function lw_stop()  { var v = document.getElementById('lw_video'); if (v) { v.pause(); } }
+                function lw_toggle(){ var v = document.getElementById('lw_video'); if (!v) return; v.muted = true; v.playbackRate = 1.5; if (v.paused) { v.play(); } else { v.pause(); } }
+              </script>
+
               <tr onmouseenter="sam3d_start()" onmouseleave="sam3d_stop()" onclick="sam3d_toggle()">
                 <td style="padding:20px;width:25%;text-align:center;">
                   <div style="display:table;height:100%;">
@@ -103,7 +141,7 @@
                   <a href="https://pdollar.github.io/">Piotr Dollar</a>,
                   <a href="https://kriskitani.github.io/">Kris Kitani</a>
                   <br>
-                  <em>In Submission</em>, 2026
+                  <em>CVPR</em>, 2026 &nbsp <font color="red"><strong>(Oral Presentation)</strong></font>
                   <br>
                   <a href="https://ai.meta.com/research/publications/sam-3d-body-robust-full-body-human-mesh-recovery/">paper</a> /
                   <a href="https://github.com/facebookresearch/sam-3d-body">code</a> /

@@ -133,3 +133,10 @@ h2 {
 span.highlight {
   background-color: #ffffd0;
 }
+
+/* Compact author line (used to keep a long author list on one line in the paper list) */
+.lw-authors,
+.lw-authors a,
+.lw-authors strong {
+  font-size: 13px;
+}
