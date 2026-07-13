@@ -75,6 +75,119 @@
             style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
             <tbody>
 
+              <tr onmouseenter="grail_start()" onmouseleave="grail_stop()" onclick="grail_toggle()">
+                <td style="padding:20px;width:25%;text-align:center;">
+                  <div style="display:table;height:100%;">
+                    <div style="display:table-cell;vertical-align:middle;">
+                      <video id="grail_video" src='images/grail.mp4' poster='images/grail.png' width="160" muted loop playsinline preload="none"></video>
+                    </div>
+                  </div>
+                </td>
+                <td style="padding:5px;width:75%;vertical-align:middle">
+                  <a href="https://research.nvidia.com/labs/dair/grail/">
+                    <span class="papertitle">GRAIL: Generating Humanoid Loco-Manipulation from 3D Assets and Video Priors</span>
+                  </a>
+                  <br>
+                  <a href="https://xpandora.github.io/">Tianyi Xie</a>*,
+                  <a href="https://cs.stanford.edu/~haotianz/">Haotian Zhang</a>*,
+                  <strong>Jinhyung Park</strong>*,
+                  <a href="https://www.linkedin.com/in/zi-wang-b675aa236">Zi Wang</a>*,
+                  <a href="https://wenbowen123.github.io/">Bowen Wen</a>,
+                  <a href="https://jeffli.site/">Jiefeng Li</a>,
+                  <a href="https://sunshineatnoon.github.io/">Xueting Li</a>,
+                  <a href="https://www.qingweiben.com/">Qingwei Ben</a>,
+                  <a href="https://haoyangweng.pages.dev/">Haoyang Weng</a>,
+                  <a href="https://judyye.github.io/">Yufei Ye</a>,
+                  <a href="https://www.linkedin.com/in/david-minor-992295a8">David Minor</a>,
+                  <a href="https://tingwuwang.github.io/">Tingwu Wang</a>,
+                  <a href="https://www.math.ucla.edu/~cffjiang/">Chenfanfu Jiang</a>,
+                  <a href="https://www.cs.utoronto.ca/~fidler/">Sanja Fidler</a>,
+                  <a href="https://jankautz.com/">Jan Kautz</a>,
+                  <a href="https://jimfan.me">Linxi "Jim" Fan</a>,
+                  <a href="https://yukezhu.me">Yuke Zhu</a>,
+                  <a href="https://www.zhengyiluo.com/">Zhengyi Luo</a>&Dagger;,
+                  <a href="https://www.umariqbal.info/">Umar Iqbal</a>&Dagger;,
+                  <a href="https://www.ye-yuan.com/">Ye Yuan</a>&Dagger;
+                  <br>
+                  <em>arXiv</em>, 2026
+                  <br>
+                  <a href="https://arxiv.org/abs/2606.05160">paper</a> /
+                  <a href="https://research.nvidia.com/labs/dair/grail/">project page</a> /
+                  <a href="https://github.com/NVlabs/GRAIL">code</a> /
+                  <a href="https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Locomanipulation-GRAIL">dataset</a> /
+                  <a href="data/Xie2026GRAIL.bib">bibtex</a>
+                  <p></p>
+                  <p>
+                    GRAIL synthesizes 20,000+ humanoid loco-manipulation sequences by composing 3D assets, simulator-ready scenes, and video foundation-model priors — visual policies trained purely on this data transfer to a real Unitree G1, achieving 84% success on object pick-up and 90% on stair climbing.
+                  </p>
+                </td>
+              </tr>
+              <script type="text/javascript">
+                function grail_start() { var v = document.getElementById('grail_video'); if (v) { v.muted = true; v.play(); } }
+                function grail_stop()  { var v = document.getElementById('grail_video'); if (v) { v.pause(); } }
+                function grail_toggle(){ var v = document.getElementById('grail_video'); if (!v) return; v.muted = true; if (v.paused) { v.play(); } else { v.pause(); } }
+              </script>
+
+              <tr onmouseenter="sonic_start()" onmouseleave="sonic_stop()" onclick="sonic_toggle()">
+                <td style="padding:20px;width:25%;text-align:center;">
+                  <div style="display:table;height:100%;">
+                    <div style="display:table-cell;vertical-align:middle;">
+                      <video id="sonic_video" src='images/sonic.mp4' poster='images/sonic.png' width="160" muted loop playsinline preload="none"></video>
+                    </div>
+                  </div>
+                </td>
+                <td style="padding:5px;width:75%;vertical-align:middle">
+                  <a href="https://nvlabs.github.io/GEAR-SONIC/">
+                    <span class="papertitle">SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control</span>
+                  </a>
+                  <br>
+                  <a href="https://www.zhengyiluo.com/">Zhengyi Luo</a>*,
+                  <a href="https://www.ye-yuan.com/">Ye Yuan</a>*,
+                  <a href="https://tingwuwang.github.io/">Tingwu Wang</a>*,
+                  <a href="https://scholar.google.com/citations?user=O_PbKNMAAAAJ">Chenran Li</a>*,
+                  <a href="https://scholar.google.com/citations?user=U9WUBC4AAAAJ">Fernando Casta&ntilde;eda</a>*,
+                  <a href="https://ericcsr.github.io/">Sirui Chen</a>&dagger;,
+                  <a href="https://zi-ang-cao.github.io/">Zi-Ang Cao</a>&dagger;,
+                  <a href="https://jeffli.site/">Jiefeng Li</a>&dagger;,
+                  <a href="https://www.linkedin.com/in/david-minor-992295a8">David Minor</a>&dagger;,
+                  <a href="https://www.qingweiben.com/">Qingwei Ben</a>&dagger;,
+                  <strong>Jinhyung Park</strong>&dagger;,
+                  <a href="https://www.linkedin.com/in/david-sami-1bb95640">David Sami</a>&dagger;,
+                  <a href="https://www.linkedin.com/in/zi-wang-b675aa236">Zi Wang</a>&dagger;,
+                  <a href="https://scholar.google.com/citations?user=5lwj5vIAAAAJ">Xingye Da</a>&dagger;,
+                  <a href="https://dingry.github.io/">Runyu Ding</a>,
+                  <a href="https://www.linkedin.com/in/cyrushogg">Cyrus Hogg</a>,
+                  <a href="https://www.linkedin.com/in/linasong">Lina Song</a>,
+                  <a href="https://www.linkedin.com/in/edysusantolim">Edy Lim</a>,
+                  <a href="https://www.linkedin.com/in/eugene-ilyoung-jeong-831b074">Eugene Jeong</a>,
+                  <a href="https://tairanhe.com/">Tairan He</a>,
+                  <a href="https://haoruxue.github.io/">Haoru Xue</a>,
+                  <a href="https://wenlixiao-cs.github.io/">Wenli Xiao</a>,
+                  <a href="https://www.linkedin.com/in/simon-yuen-68ba851">Simon Yuen</a>,
+                  <a href="https://jankautz.com/">Jan Kautz</a>,
+                  <a href="https://www.linkedin.com/in/yanchang1">Yan Chang</a>,
+                  <a href="https://www.umariqbal.info/">Umar Iqbal</a>,
+                  <a href="https://jimfan.me">Linxi "Jim" Fan</a>&Dagger;,
+                  <a href="https://yukezhu.me">Yuke Zhu</a>&Dagger;
+                  <br>
+                  <em>arXiv</em>, 2026
+                  <br>
+                  <a href="https://arxiv.org/abs/2511.07820">paper</a> /
+                  <a href="https://nvlabs.github.io/GEAR-SONIC/">project page</a> /
+                  <a href="https://github.com/NVlabs/GR00T-WholeBodyControl">code</a> /
+                  <a href="data/Luo2025SONIC.bib">bibtex</a>
+                  <p></p>
+                  <p>
+                    SONIC scales motion tracking across model capacity, data (700+ hours of mocap), and compute to yield a generalist humanoid whole-body controller with natural, robust movement, supporting kinematic planning, VR teleoperation, and VLA models in a unified token space.
+                  </p>
+                </td>
+              </tr>
+              <script type="text/javascript">
+                function sonic_start() { var v = document.getElementById('sonic_video'); if (v) { v.muted = true; v.play(); } }
+                function sonic_stop()  { var v = document.getElementById('sonic_video'); if (v) { v.pause(); } }
+                function sonic_toggle(){ var v = document.getElementById('sonic_video'); if (!v) return; v.muted = true; if (v.paused) { v.play(); } else { v.pause(); } }
+              </script>
+
               <tr onmouseenter="lw_start()" onmouseleave="lw_stop()" onclick="lw_toggle()">
                 <td style="padding:20px;width:25%;text-align:center;">
                   <div style="display:table;height:100%;">
@@ -126,9 +239,9 @@
                     <span class="papertitle">SAM 3D Body: Robust Full-Body Human Mesh Recovery</span>
                   </a>
                   <br>
-                  <a href="https://www.linkedin.com/in/xitong-yang-33573599/">Xitong Yang</a>,
-                  <a href="https://devanshk.github.io/">Devansh Kukreja</a>,
-                  <a href="https://www.linkedin.com/in/don-pinkus-9140702a/">Don Pinkus</a>,
+                  <a href="https://www.linkedin.com/in/xitong-yang-33573599/">Xitong Yang</a>&dagger;,
+                  <a href="https://devanshk.github.io/">Devansh Kukreja</a>&dagger;,
+                  <a href="https://www.linkedin.com/in/don-pinkus-9140702a/">Don Pinkus</a>&dagger;,
                   <a href="https://www.linkedin.com/in/anushkasagar/">Anushka Sagar</a>,
                   <a href="https://murpheylab.github.io/people/taoshafan.html">Taosha Fan</a>,
                   <strong>Jinhyung Park</strong>,
@@ -136,12 +249,12 @@
                   <a href="https://www.jinkuncao.com/">Jinkun Cao</a>,
                   <a href="https://jia-wei-liu.github.io/">Jiawei Liu</a>,
                   <a href="https://www.iri.upc.edu/people/nugrinovic/">Nicolas Ugrinovic</a>,
-                  <a href="https://www.linkedin.com/in/matt-feiszli-76b34b/">Matt Feiszli</a>,
-                  <a href="https://people.eecs.berkeley.edu/~malik/">Jitendra Malik</a>,
-                  <a href="https://pdollar.github.io/">Piotr Dollar</a>,
-                  <a href="https://kriskitani.github.io/">Kris Kitani</a>
+                  <a href="https://www.linkedin.com/in/matt-feiszli-76b34b/">Matt Feiszli</a>&Dagger;,
+                  <a href="https://people.eecs.berkeley.edu/~malik/">Jitendra Malik</a>&Dagger;,
+                  <a href="https://pdollar.github.io/">Piotr Dollar</a>&Dagger;,
+                  <a href="https://kriskitani.github.io/">Kris Kitani</a>&Dagger;
                   <br>
-                  <em>CVPR</em>, 2026 &nbsp <font color="red"><strong>(Oral Presentation)</strong></font>
+                  <em>CVPR</em>, 2026 &nbsp <font color="red"><strong>(Oral Presentation, Award Candidate)</strong></font>
                   <br>
                   <a href="https://ai.meta.com/research/publications/sam-3d-body-robust-full-body-human-mesh-recovery/">paper</a> /
                   <a href="https://github.com/facebookresearch/sam-3d-body">code</a> /
