@@ -78,6 +78,75 @@
             style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
             <tbody>
 
+              <tr id="supersonic" onmouseenter="supersonic_start()" onmouseleave="supersonic_stop()">
+                <td style="padding:20px;width:25%;text-align:center;">
+                  <video id="supersonic_video" src="images/supersonic.mp4" poster="images/supersonic.jpg" width="160" muted loop playsinline preload="none" onclick="supersonic_toggle()" aria-label="SuperSONIC teaser: a humanoid steps onto a ledge, picks up a snack, and reaches for an item on a shelf"></video>
+                </td>
+                <td style="padding:5px;width:75%;vertical-align:middle">
+                  <a href="https://nvlabs.github.io/SuperSONIC/">
+                    <span class="papertitle">SuperSONIC: Scaling and Unifying Perceptive Skills for Humanoid Loco-manipulation</span>
+                  </a>
+                  <br>
+                  <a href="https://www.zhengyiluo.com/">Zhengyi Luo</a><sup>†§</sup>,
+                  <strong>Jinhyung Park</strong><sup>†</sup>,
+                  <a href="https://scholar.google.com/citations?user=U9WUBC4AAAAJ">Fernando Castañeda</a><sup>†</sup>,
+                  <a href="https://scholar.google.com/citations?user=O_PbKNMAAAAJ">Chenran Li</a><sup>†</sup>,
+                  <a href="https://www.qingweiben.com/">Qingwei Ben</a><sup>†</sup>,
+                  <a href="https://ye-yuan.com/">Ye Yuan</a><sup>†</sup>,
+                  <a href="https://tingwuwang.github.io/">Tingwu Wang</a><sup>†</sup>,
+                  <a href="https://www.linkedin.com/in/zhenhaozhou">Zhenhao Zhou</a><sup>†</sup>,
+                  <a href="https://sunshineatnoon.github.io/">Xueting Li</a><sup>†</sup>,
+                  <a href="https://www.linkedin.com/in/david-sami-1bb95640">David Sami</a><sup>†</sup>,
+                  <a href="https://wangjingbo1219.github.io/">Jingbo Wang</a><sup>†</sup>,
+                  <a href="https://theknight-z.github.io/">Yu Lei</a><sup>*</sup>,
+                  <a href="https://zi-ang-cao.github.io/">Zi-Ang Cao</a><sup>*</sup>,
+                  <a href="https://ziwang1105.github.io/">Zi Wang</a><sup>*</sup>,
+                  <a href="https://dvij542.github.io/">Dvij Kalaria</a><sup>*</sup>,
+                  <a href="https://zmccmzty.github.io/">Mengchao Zhang</a><sup>*</sup>,
+                  <a href="https://www.linkedin.com/in/david-minor-992295a8">David Minor</a><sup>*</sup>,
+                  <a href="https://xiexh20.github.io/">Xianghui Xie</a><sup>*</sup>,
+                  <a href="https://www.aryanmangla.com/">Aryan Mangla</a><sup>*</sup>,
+                  <a href="https://www.linkedin.com/in/hanwen-wang-00a821241">Hanwen Wang</a><sup>*</sup>,
+                  <a href="https://xpandora.github.io/">Tianyi Xie</a><sup>*</sup>,
+                  <a href="https://www.linkedin.com/in/yanchang1">Yan Chang</a>,
+                  <a href="https://developer.nvidia.com/blog/author/yuchendeng/">Yuchen Deng</a>,
+                  <a href="https://research.nvidia.com/person/fengyuan-hu">Fengyuan Hu</a>,
+                  <a href="https://www.umariqbal.info/">Umar Iqbal</a>,
+                  <a href="https://www.linkedin.com/in/eugene-ilyoung-jeong-831b074">Eugene Jeong</a>,
+                  <a href="https://www.jankautz.com/">Jan Kautz</a>,
+                  <a href="https://liyitang22.github.io/">Yitang Li</a>,
+                  <a href="https://www.linkedin.com/in/edysusantolim">Edy Lim</a>,
+                  <a href="https://www.linkedin.com/in/majithiachirag">Chirag Majithia</a>,
+                  <a href="https://www.linkedin.com/in/sohapouya">Soha Pouya</a>,
+                  Yun Qian,
+                  <a href="https://guanzhi.me/">Guanzhi Wang</a>,
+                  <a href="https://research.nvidia.com/person/jing-wang">Jing Wang</a>,
+                  <a href="https://haoyangweng.pages.dev/">Haoyang Weng</a>,
+                  <a href="https://www.linkedin.com/in/sam-wu-80ba122">Sam Wu</a>,
+                  <a href="https://mengdaxu.github.io/">Mengda Xu</a>,
+                  <a href="https://yuanshenli.com/about.html">Shenli Yuan</a>,
+                  <a href="https://www.linkedin.com/in/simon-yuen-68ba851">Simon Yuen</a>,
+                  <a href="https://ruijiezheng.com/">Ruijie Zheng</a>,
+                  <a href="https://jimfan.me/">Linxi “Jim” Fan</a><sup>‡</sup>,
+                  <a href="https://yukezhu.me/">Yuke Zhu</a><sup>‡</sup>
+                  <br>
+                  <em>Technical Report</em>, 2026
+                  <br>
+                  <a href="https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf">paper</a> /
+                  <a href="https://nvlabs.github.io/SuperSONIC/">project page</a> /
+                  code (coming soon)
+                  <p>
+                    SuperSONIC unifies navigation, terrain traversal, and object manipulation in a perceptive humanoid system, enabling real-world loco-manipulation and high-level agent control.
+                  </p>
+                </td>
+              </tr>
+
+              <script type="text/javascript">
+                function supersonic_start() { document.getElementById('supersonic_video').play().catch(function () {}); }
+                function supersonic_stop() { document.getElementById('supersonic_video').pause(); }
+                function supersonic_toggle() { var video = document.getElementById('supersonic_video'); if (video.paused) { supersonic_start(); } else { supersonic_stop(); } }
+              </script>
+
               <tr onmouseenter="grail_start()" onmouseleave="grail_stop()" onclick="grail_toggle()">
                 <td style="padding:20px;width:25%;text-align:center;">
                   <div style="display:table;height:100%;">
